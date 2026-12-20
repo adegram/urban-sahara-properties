@@ -1,42 +1,50 @@
 # Urban Sahara Properties & Investments Limited
 
-Responsive multi-page company website for Urban Sahara Properties & Investments Limited.
+Responsive multi-page company website for Urban Sahara Properties & Investments Limited, an Abuja real estate company.
 
 ## Pages
 
-- `index.html` — Home
-- `about.html` — About Urban Sahara
-- `services.html` — Buy property, land and investments, selling, and property guidance
-- `why-us.html` — Our approach and client benefits
-- `how-it-works.html` — Property journey and process
-- `contact.html` — Contact info and discovery-call form
+- `index.html` — Home: hero, WhatsApp brief strip, about, services, Abuja photo, areas, process, land and investments, contact band
+- `about.html` — Company story, approach and values
+- `services.html` — Buy/rent/lease, land & investments, selling, property guidance (anchors `#buy`, `#land`, `#sell`, `#guidance`)
+- `why-us.html` — What sets Urban Sahara apart and who we serve
+- `how-it-works.html` — Four-step process, three ways to start, FAQ
+- `contact.html` — Contact details, WhatsApp brief form (`#brief`) and map
+
+Every page shares the same header and footer markup. If you change the navigation, phone number or footer, update all six files.
 
 ## Brand
 
-- Primary navy: `#214373`
-- Deep navy: `#0B1D33`
-- White: `#FFFFFF`
+| Token | Value | Use |
+| --- | --- | --- |
+| Navy (logo) | `#214373` | Primary brand colour |
+| Deep navy | `#0A1729` | Dark sections and footer |
+| Gold (logo) | `#D9AA1E` | Accents, buttons, highlights |
+| Paper | `#F5F3EE` | Light section backgrounds |
 
-## Editing the hero image
+Fonts: Barlow Condensed for headings (it matches the logo's lettering) and Barlow for body text, both from Google Fonts. Colours and fonts are CSS variables at the top of `style.css`.
 
-The home page's main visual uses an `img.hero-placeholder-image` element in `index.html`. Change its `src` to a local asset such as `img/abuja-city-gate.jpg` or `img/featured-property.jpg`. Add the image file to the `img/` directory. The `object-fit: cover` styling keeps the visual cropped neatly within its card.
+## Images
 
-## Contact form
+- `img/brand/` — logos trimmed from the official brand files: `logo-gold-navy.png` (light backgrounds, used in the header), `logo-gold-white.png` (dark backgrounds, used in the footer), `logo-navy.png` and `logo-white.png`, the standalone USP marks, and the favicons.
+- `img/abuja/` — site photography: National Mosque, City Gate, two aerial estate shots, and `og-image.jpg` (the link preview image for social media).
 
-The discovery form appears on `contact.html`. It uses the Google Forms action and field IDs configured in `js/config.js`. Confirm that the Google Form field IDs match the live form before relying on submissions. The form posts through a hidden iframe so visitors remain on the contact page.
+To swap a photo, replace the file in `img/abuja/` and keep the same file name, or update the `src` in the HTML. Use the inline `object-position` on each image to adjust how it is cropped.
 
-See `docs/GOOGLE-FORMS-SETUP.md` for setup notes.
+## Property brief (no backend)
+
+The brief strip on the home page and the brief form on the contact page build a WhatsApp message from the visitor's choices and open it in WhatsApp, ready to send to **0904 059 4952**. Nothing is stored on the website. The number is set in `WHATSAPP_NUMBER` at the top of `js/main.js`.
+
+`js/config.js` and `docs/GOOGLE-FORMS-SETUP.md` belong to the earlier Google Forms set-up. No page loads them at the moment.
 
 ## Interactions
 
-The shared JavaScript in `js/main.js` provides the mobile navigation menu, scroll reveals, active-page navigation state, footer year, and discovery form submission handling.
-
-
+`js/main.js` handles the header border on scroll, the mobile menu, active navigation links, the brief forms, the area buttons and the footer year.
 
 ## Deployment
 
-The site is built from standalone HTML, CSS, and JavaScript files and can be hosted on Vercel or another static hosting service. When GitHub integration is configured in Vercel, commits to the production branch should trigger redeployment.
+The site is made of standalone HTML, CSS and JavaScript files. It can be hosted on Vercel or any static host. When GitHub integration is configured in Vercel, commits to the production branch trigger a redeploy.
 
 ## Content note
 
-Only add actual property listings, transaction claims, client counts, or testimonials when verified information is available.
+Only add actual property listings, transaction claims, client counts or testimonials when verified information is available.
